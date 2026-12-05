@@ -167,3 +167,39 @@ h2 {
   color: var(--text-secondary);
   font-size: 0.85rem;
 }
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+  .container {
+    padding: 3rem 1.2rem 2rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .bio {
+    font-size: 0.95rem;
+  }
+
+  .links {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .card-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .card {
+    padding: 1.2rem;
+  }
+
+  .section {
+    margin-top: 3.5rem;
+  }
+
+}
