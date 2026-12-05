@@ -146,6 +146,18 @@ h2 {
   border-radius: 5px;
   border: 1px solid var(--border);
 }
+.date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.org {
+  color: var(--accent) !important;
+  font-size: 0.9rem !important;
+  font-weight: 500;
+  margin-bottom: 0.65rem !important;
+}
 
 /* Footer */
 .footer {
