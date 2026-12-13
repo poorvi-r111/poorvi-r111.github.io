@@ -9,6 +9,70 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
+<!-- Mini Search Engine Interactive Modal -->
+  <div id="search-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-labelledby="search-modal-title">
+      <div class="modal-header">
+        <div>
+          <h3 id="search-modal-title">Mini Search Engine — Live TF-IDF Demo</h3>
+          <p class="modal-sub">Runs the exact Java inverted-index &amp; TF-IDF scoring pipeline across 6 sample docs.</p>
+        </div>
+        <button class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="demo-presets">
+        <span>Try:</span>
+        <button type="button" class="preset-chip" data-query="hash lookup">hash lookup</button>
+        <button type="button" class="preset-chip" data-query="http latency">http latency</button>
+        <button type="button" class="preset-chip" data-query="verilog clock">verilog clock</button>
+        <button type="button" class="preset-chip" data-query="inverted index">inverted index</button>
+      </div>
+
+      <div class="demo-input-row">
+        <input type="text" id="demo-search-input" value="hash lookup" placeholder="Enter search terms..." />
+        <button type="button" id="demo-search-btn" class="demo-action-btn">Search</button>
+      </div>
+
+      <div id="demo-search-results" class="terminal-output"></div>
+    </div>
+  </div>
+
+  <!-- Browser Privacy Extension Interactive Modal -->
+  <div id="privacy-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-labelledby="privacy-modal-title">
+      <div class="modal-header">
+        <div>
+          <h3 id="privacy-modal-title">CleanLink Privacy Guard — Interactive Simulator</h3>
+          <p class="modal-sub">Test how Manifest V3 declarativeNetRequest strips tracking query parameters.</p>
+        </div>
+        <button class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="demo-presets">
+        <span>Sample URLs:</span>
+        <button type="button" class="url-preset-chip" data-url="https://example.com/article?utm_source=newsletter&utm_medium=email&fbclid=IwAR29x">Newsletter + FB</button>
+        <button type="button" class="url-preset-chip" data-url="https://store.example.org/shoes?gclid=Cj0KCQ&utm_campaign=spring&ref=promo">Google Ads + Ref</button>
+      </div>
+
+      <div class="demo-input-row">
+        <input type="text" id="demo-url-input" value="https://example.com/article?utm_source=newsletter&utm_medium=email&fbclid=IwAR29x" />
+        <button type="button" id="demo-clean-btn" class="demo-action-btn">Sanitize URL</button>
+      </div>
+
+      <div class="extension-preview-box">
+        <div class="ext-preview-row">
+          <span class="ext-label">Sanitized Destination URL:</span>
+          <code id="demo-cleaned-url" class="cleaned-url-text"></code>
+        </div>
+        <div class="ext-preview-row">
+          <span class="ext-label">Stripped Parameters (<span id="demo-stripped-count">0</span>):</span>
+          <div id="demo-stripped-pills" class="pill-row"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 <body>
   <main class="container">
     <!-- Header & About Me -->
@@ -75,37 +139,41 @@
       <h2>Projects</h2>
       <div class="project-list">
 
+        <!-- Project 1 Card -->
         <article class="card">
-       <div class="card-header">
-         <h3>Mini Search Engine</h3>
-         <span class="status">Completed</span>
-       </div>
-       <p>
-         An inverted-index search engine in Java featuring stopword tokenization, TF-IDF relevance ranking, and contextual snippet previews.
-       </p>
-       <div class="tags">
-         <span>Java</span>
-         <span>Data Structures</span>
-         <span>TF-IDF</span>
-         <span><a href="https://github.com/poorvi-r111/mini-search-engine" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">GitHub →</a></span>
-       </div>
-     </article>
+          <div class="card-header">
+            <h3>Mini Search Engine</h3>
+            <span class="status">Completed</span>
+          </div>
+          <p>
+            An inverted-index search engine in Java featuring stopword tokenization, TF-IDF relevance ranking, and contextual snippet previews.
+          </p>
+          <div class="tags">
+            <span>Java</span>
+            <span>Data Structures</span>
+            <span>TF-IDF</span>
+            <button class="demo-trigger" data-modal="search-modal">Live Demo ↗</button>
+            <a href="https://github.com/poorvi-r111/mini-search-engine" target="_blank" rel="noopener" class="repo-link">GitHub →</a>
+          </div>
+        </article>
 
-      <article class="card">
-       <div class="card-header">
-         <h3>Browser Privacy Extension</h3>
-         <span class="status">Completed</span>
-       </div>
-       <p>
-         A Manifest V3 Chrome extension that strips URL tracking parameters at the network layer and reports blocked trackers in a popup dashboard.
-       </p>
-       <div class="tags">
-         <span>JavaScript</span>
-         <span>Manifest V3</span>
-         <span>Chrome APIs</span>
-         <span><a href="https://github.com/poorvi-r111/browser-privacy-extension" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">GitHub →</a></span>
-       </div>
-     </article>
+        <!-- Project 2 Card -->
+        <article class="card">
+          <div class="card-header">
+            <h3>Browser Privacy Extension</h3>
+            <span class="status">Completed</span>
+          </div>
+          <p>
+            A Manifest V3 Chrome extension that strips URL tracking parameters at the network layer and reports blocked trackers in a popup dashboard.
+          </p>
+          <div class="tags">
+            <span>JavaScript</span>
+            <span>Manifest V3</span>
+            <span>Chrome APIs</span>
+            <button class="demo-trigger" data-modal="privacy-modal">Live Demo ↗</button>
+            <a href="https://github.com/poorvi-r111/browser-privacy-extension" target="_blank" rel="noopener" class="repo-link">GitHub →</a>
+          </div>
+        </article>
 
         <article class="card">
           <div class="card-header">
