@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // --- 5. Project & Skill Category Filtering ---
   const filterBtns = document.querySelectorAll(".filter-btn");
-  const projectCards = document.querySelectorAll(".card[data-category]");
+  const projectCards = document.querySelectorAll(".surface-card[data-category]");
   const skillBadges = document.querySelectorAll("[data-skill]");
 
   filterBtns.forEach((btn) => {
