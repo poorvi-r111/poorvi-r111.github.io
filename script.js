@@ -1,80 +1,27 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // --- 1. Interactive Constellation Network Canvas ---
-  const canvas = document.getElementById("hero-canvas");
-  if (canvas) {
-    const ctx = canvas.getContext("2d");
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-    const mouse = { x: null, y: null };
+  // --- 1. Hero Role Rotator ---
+  const roleEl = document.getElementById("role-rotator");
+  if (roleEl) {
+    const roles = [
+      "Systems Programmer",
+      "Network & Protocol Builder",
+      "Formula Student Engineer",
+      "Open-Source Contributor"
+    ];
+    let roleIdx = 0;
 
-    window.addEventListener("resize", () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
-
-    window.addEventListener("mousemove", (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    });
-
-    const nodeCount = Math.min(48, Math.floor((width * height) / 26000));
-    const nodes = Array.from({ length: nodeCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      r: Math.random() * 1.6 + 0.8
-    }));
-
-    function animateCanvas() {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i];
-        n.x += n.vx;
-        n.y += n.vy;
-
-        if (n.x < 0 || n.x > width) n.vx *= -1;
-        if (n.y < 0 || n.y > height) n.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(45, 212, 191, 0.35)";
-        ctx.fill();
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const m = nodes[j];
-          const dist = Math.hypot(n.x - m.x, n.y - m.y);
-          if (dist < 130) {
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(45, 212, 191, ${(1 - dist / 130) * 0.14})`;
-            ctx.lineWidth = 0.8;
-            ctx.stroke();
-          }
-        }
-
-        if (mouse.x !== null) {
-          const mouseDist = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-          if (mouseDist < 160) {
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - mouseDist / 160) * 0.25})`;
-            ctx.lineWidth = 0.9;
-            ctx.stroke();
-          }
-        }
-      }
-
-      requestAnimationFrame(animateCanvas);
-    }
-
-    animateCanvas();
+    setInterval(() => {
+      roleEl.style.opacity = "0";
+      setTimeout(() => {
+        roleIdx = (roleIdx + 1) % roles.length;
+        roleEl.textContent = roles[roleIdx];
+        roleEl.style.opacity = "1";
+      }, 220);
+    }, 3000);
+    roleEl.style.transition = "opacity 0.22s ease";
   }
 
-  // --- 2. Cursor Spotlight Effect on Cards ---
+  // --- 2. Cursor Spotlight Effect on Bento Cards ---
   document.querySelectorAll(".spotlight-card").forEach((card) => {
     card.addEventListener("mousemove", (e) => {
       const rect = card.getBoundingClientRect();
@@ -186,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const outputEl = document.getElementById("demo-search-results");
     if (outputEl) {
       outputEl.innerHTML =
-        '<span style="color:#94a3b8;">Click "Search" or pick a sample query above to run TF-IDF ranking.</span>';
+        '<span style="color:#a19bb8;">Click "Search" or pick a sample query above to run TF-IDF ranking.</span>';
     }
   }
 
@@ -201,7 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (countEl) countEl.textContent = "0";
     if (pillsEl) {
       pillsEl.innerHTML =
-        '<span style="color:#64748b;font-size:0.8rem;">No URL sanitized yet.</span>';
+        '<span style="color:#7e7599;font-size:0.8rem;">No URL sanitized yet.</span>';
     }
   }
 
@@ -291,7 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (queryTokens.length === 0) {
       outputEl.innerHTML =
-        '<span style="color:#94a3b8;">Enter at least one non-stopword search term.</span>';
+        '<span style="color:#a19bb8;">Enter at least one non-stopword search term.</span>';
       return;
     }
 
@@ -316,7 +263,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .sort((a, b) => b.score - a.score);
 
     if (ranked.length === 0) {
-      outputEl.innerHTML = '<span style="color:#94a3b8;">No matching documents found.</span>';
+      outputEl.innerHTML = '<span style="color:#a19bb8;">No matching documents found.</span>';
       return;
     }
 
@@ -371,7 +318,7 @@ document.addEventListener("DOMContentLoaded", () => {
       pillsEl.innerHTML =
         stripped.length > 0
           ? stripped.map((p) => `<span class="tracker-pill">${p}</span>`).join("")
-          : '<span style="color:#64748b;font-size:0.8rem;">No tracking parameters detected.</span>';
+          : '<span style="color:#7e7599;font-size:0.8rem;">No tracking parameters detected.</span>';
     } catch {
       cleanedEl.textContent = "Invalid URL — include https://";
       countEl.textContent = "0";

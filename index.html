@@ -4,60 +4,90 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Poorvi Reddy | Software &amp; Systems Engineering</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='34' fill='%232dd4bf'%3EP%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0818'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='34' fill='%23c084fc'%3EP%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <!-- Scroll Progress Indicator -->
   <div id="scroll-progress" class="scroll-progress"></div>
 
-  <!-- Sticky Glassmorphism Navbar -->
+  <!-- Architectural Grid & Ambient Violet Aurora -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+  <!-- Floating Pill Navbar -->
   <nav class="navbar">
     <div class="nav-inner">
       <a href="#top" class="nav-brand">
-        <span class="brand-dot"></span>
+        <span class="brand-badge">PR</span>
         <span>poorvi.dev</span>
       </a>
       <div class="nav-links">
         <a href="#experience" class="nav-link">Experience</a>
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#skills" class="nav-link">Stack</a>
-        <button type="button" id="copy-email-btn" class="copy-email-btn" data-email="poorvireddy1101@gmail.com">
+        <button type="button" id="copy-email-btn" class="copy-email-btn" data-email="YOUR_EMAIL_HERE">
           Copy Email
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- Interactive Constellation Canvas & Ambient Glow -->
-  <canvas id="hero-canvas" aria-hidden="true"></canvas>
-  <div class="ambient-glow glow-1" aria-hidden="true"></div>
-  <div class="ambient-glow glow-2" aria-hidden="true"></div>
-
   <main id="top" class="container">
-    <!-- Hero Section -->
-    <header class="hero reveal">
-      <div class="status-pill">
-        <span class="pulse-dot"></span>
-        <span>CSE Undergrad · Systems &amp; Software Engineering</span>
-      </div>
-      <h1 class="gradient-title">Poorvi Reddy</h1>
-      <p class="bio">
-        I'm a second-year Computer Science &amp; Engineering undergraduate focused on
-        <span class="highlight">systems programming</span>, <span class="highlight">computer networks</span>,
-        and building practical developer tools. Alongside coursework in Data Structures,
-        Digital System Design, and Data Analytics, I work with <em>Team CMM</em> (Formula Student)
-        and review open-source pull requests.
-      </p>
+    <!-- Creative Split Bento Hero -->
+    <header class="hero-bento reveal">
+      <div class="hero-main card spotlight-card">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>CSE Undergrad · <strong id="role-rotator">Systems Programmer</strong></span>
+        </div>
 
-      <div class="hero-actions">
-        <a href="https://github.com/poorvi-r111" target="_blank" rel="noopener" class="btn-primary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-          <span>GitHub Profile</span>
-        </a>
-        <a href="#projects" class="btn-secondary">Explore Projects ↓</a>
-        <a href="mailto:poorvireddy1101@gmail.com" class="btn-ghost">Direct Email</a>
+        <h1 class="gradient-title">Poorvi Reddy</h1>
+
+        <p class="bio">
+          I'm a second-year Computer Science &amp; Engineering undergraduate focused on
+          <span class="highlight">systems programming</span>, <span class="highlight">computer networks</span>,
+          and building practical developer tools. Alongside coursework in Data Structures,
+          Digital System Design, and Data Analytics, I work with <em>Team CMM</em> (Formula Student)
+          and review open-source pull requests.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://github.com/poorvi-r111" target="_blank" rel="noopener" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="#projects" class="btn-secondary">Explore Builds ↓</a>
+          <a href="mailto:YOUR_EMAIL_HERE" class="btn-ghost">Direct Email</a>
+        </div>
       </div>
+
+      <!-- Bento Quick-Snapshot Card -->
+      <aside class="hero-side card spotlight-card">
+        <div class="window-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <small>~/status.sh</small>
+        </div>
+        <ul class="snapshot-list">
+          <li>
+            <span class="snap-label">Focus</span>
+            <span class="snap-val">Systems, Networks &amp; Tooling</span>
+          </li>
+          <li>
+            <span class="snap-label">Core Languages</span>
+            <span class="snap-val">C · Java · Python · JS · Verilog</span>
+          </li>
+          <li>
+            <span class="snap-label">Motorsport</span>
+            <span class="snap-val">Team CMM (SUPRA SAEINDIA)</span>
+          </li>
+          <li>
+            <span class="snap-label">Open Source</span>
+            <span class="snap-val">PR Reviewer · Mobile Servers</span>
+          </li>
+        </ul>
+      </aside>
     </header>
 
     <!-- Experience Section -->
@@ -67,7 +97,7 @@
         <h2>Engineering &amp; Leadership</h2>
       </div>
 
-      <div class="timeline">
+      <div class="bento-two-col">
         <article class="card spotlight-card reveal">
           <div class="card-header">
             <div>
@@ -110,21 +140,23 @@
 
     <!-- Projects Section -->
     <section id="projects" class="section reveal">
-      <div class="section-heading">
-        <span class="section-tag">02 // BUILDS</span>
-        <h2>Featured Projects</h2>
+      <div class="section-header-row">
+        <div class="section-heading">
+          <span class="section-tag">02 // BUILDS</span>
+          <h2>Featured Projects</h2>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by technology">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="java">Java</button>
+          <button type="button" class="filter-btn" data-filter="javascript">JavaScript</button>
+          <button type="button" class="filter-btn" data-filter="systems">C &amp; Systems</button>
+        </div>
       </div>
 
-      <div class="filter-bar" role="group" aria-label="Filter projects by technology">
-        <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
-        <button type="button" class="filter-btn" data-filter="java">Java</button>
-        <button type="button" class="filter-btn" data-filter="javascript">JavaScript</button>
-        <button type="button" class="filter-btn" data-filter="systems">C &amp; Systems</button>
-      </div>
-
-      <div class="grid">
+      <div class="projects-bento">
         <!-- Project 1 -->
-        <article class="card spotlight-card reveal" data-category="java">
+        <article class="card spotlight-card project-card reveal" data-category="java">
           <div class="card-header">
             <div class="project-icon">⌕</div>
             <span class="status status-done">Completed</span>
@@ -146,7 +178,7 @@
         </article>
 
         <!-- Project 2 -->
-        <article class="card spotlight-card reveal" data-category="javascript">
+        <article class="card spotlight-card project-card reveal" data-category="javascript">
           <div class="card-header">
             <div class="project-icon">🛡</div>
             <span class="status status-done">Completed</span>
@@ -168,7 +200,7 @@
         </article>
 
         <!-- Project 3 -->
-        <article class="card spotlight-card reveal" data-category="systems">
+        <article class="card spotlight-card project-card reveal" data-category="systems">
           <div class="card-header">
             <div class="project-icon">⚡</div>
             <span class="status status-planned">In Roadmap</span>
