@@ -878,3 +878,100 @@ body {
     padding: 0.58rem;
   }
 }
+/* Hero Split Layout & Topology Graphic */
+.hero-split {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-visual {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.25s ease;
+}
+
+.hero-visual:hover {
+  border-color: var(--border-accent);
+}
+
+.topology-svg {
+  width: 100%;
+  height: auto;
+  max-width: 340px;
+}
+
+.signal-wire {
+  animation: wireFlow 3.4s linear infinite;
+}
+
+.delay-wire {
+  animation-delay: -1.7s;
+}
+
+@keyframes wireFlow {
+  to {
+    stroke-dashoffset: -146;
+  }
+}
+
+/* Project Card Visual Artwork Banners */
+.project-banner {
+  background: #07060b;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  height: 112px;
+  margin-bottom: 1.1rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.25s ease;
+}
+
+.project-card:hover .project-banner {
+  border-color: var(--border-accent);
+}
+
+.bar-fill {
+  transition: opacity 0.25s ease;
+}
+
+.project-card:hover .bar-fill {
+  opacity: 0.9;
+}
+
+/* Sparkline Telemetry Box on Project 3 */
+.sparkline-box {
+  background: #07060b;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sparkline-header {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 780px) {
+  .hero-split {
+    grid-template-columns: 1fr;
+  }
+  .hero-visual {
+    max-width: 420px;
+  }
+}
