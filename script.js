@@ -165,23 +165,48 @@ document.addEventListener("DOMContentLoaded", () => {
     const out = document.getElementById("demo-monitor-results");
     const target = (input?.value || "").trim();
 
-    if (!target.startsWith("http://") && !target.startsWith("https://")) {
+    let parsed;
+    try {
+      parsed = new URL(target);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") throw new Error();
+    } catch {
       out.innerHTML = '<span style="color:#fca5a5;">Invalid URL — include http:// or https://</span>';
       return;
     }
 
-    const isSlow = target.includes("slow") || target.includes("degraded");
-    const samples = isSlow ? [412.4, 945.8, 1120.3] : [38.2, 44.6, 51.9];
+    const lower = target.toLowerCase();
+    const isDown = lower.includes("offline") || lower.includes("down") || lower.includes("503");
+    const isSlow = !isDown && (lower.includes("slow") || lower.includes("degraded") || lower.includes("checkout"));
+
+    if (isDown) {
+      out.innerHTML = `
+        <div class="result-item">
+          <div class="result-title" style="color:#fca5a5;">[DOWN] ${target}</div>
+          <div class="result-snippet">Status: Connection Timeout / 503 Unavailable (0/3 probes succeeded)</div>
+          <div class="result-snippet">Avg: — · P95: — (Threshold: 800ms) · Alert: Endpoint unreachable</div>
+        </div>
+      `;
+      return;
+    }
+
+    // Deterministic latency samples derived from hostname
+    const seed = [...parsed.hostname].reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    const base = isSlow ? 420 : 28 + (seed % 45);
+    const samples = isSlow
+      ? [base, +(base * 2.15).toFixed(1), +(base * 2.55).toFixed(1)]
+      : [base, +(base * 1.18).toFixed(1), +(base * 1.34).toFixed(1)];
+
     const avg = (samples.reduce((a, b) => a + b, 0) / samples.length).toFixed(2);
     const p95 = Math.max(...samples).toFixed(2);
     const state = isSlow ? "DEGRADED" : "HEALTHY";
-    const sslDays = target.startsWith("https://") ? (isSlow ? 14 : 84) : null;
+    const stateColor = isSlow ? "#fbbf24" : "#a78bfa";
+    const sslDays = parsed.protocol === "https:" ? (isSlow ? 14 : 60 + (seed % 60)) : null;
 
     out.innerHTML = `
       <div class="result-item">
-        <div class="result-title">[${state}] ${target}</div>
+        <div class="result-title" style="color:${stateColor};">[${state}] ${target}</div>
         <div class="result-snippet">HTTP 200 OK · Samples: ${samples.map((s) => s + "ms").join(", ")}</div>
-        <div class="result-snippet">Avg: ${avg}ms · P95: ${p95}ms (Threshold: 800ms) · TLS Expiry: ${sslDays !== null ? sslDays + " days" : "N/A"}</div>
+        <div class="result-snippet">Avg: ${avg}ms · P95: ${p95}ms (Threshold: 800ms) · TLS Expiry: ${sslDays !== null ? sslDays + " days" : "N/A (HTTP)"}</div>
       </div>
     `;
   }
