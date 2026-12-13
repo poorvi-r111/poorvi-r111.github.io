@@ -437,3 +437,102 @@ h2 {
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
 }
+/* Project & Skill Filter Bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.filter-btn {
+  background: var(--card-bg, #0f172a);
+  border: 1px solid var(--border, #1e293b);
+  color: var(--muted, #94a3b8);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent, #2dd4bf);
+  color: var(--text, #f1f5f9);
+}
+
+.filter-btn.active {
+  background: rgba(45, 212, 191, 0.14);
+  border-color: var(--accent, #2dd4bf);
+  color: var(--accent, #2dd4bf);
+  font-weight: 600;
+}
+
+.card.is-hidden {
+  display: none;
+}
+
+[data-skill].skill-highlight {
+  border-color: var(--accent, #2dd4bf);
+  background: rgba(45, 212, 191, 0.14);
+  color: var(--accent, #2dd4bf);
+  transform: translateY(-1px);
+  transition: all 0.2s ease;
+}
+
+/* Copy Email Button & Toast Notification */
+.copy-email-btn {
+  background: rgba(45, 212, 191, 0.12);
+  border: 1px solid var(--accent, #2dd4bf);
+  color: var(--accent, #2dd4bf);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.copy-email-btn:hover {
+  background: rgba(45, 212, 191, 0.22);
+  transform: translateY(-1px);
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: #0f172a;
+  border: 1px solid var(--accent, #2dd4bf);
+  color: #f8fafc;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.65rem 1.1rem;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 1200;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle Scroll-Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
