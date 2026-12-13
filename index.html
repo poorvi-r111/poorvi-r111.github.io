@@ -72,6 +72,10 @@
       </div>
     </div>
   </div>
+  <button type="button" id="copy-email-btn" class="copy-email-btn" data-email="poorvi.r111@gmail.com">
+  Copy Email
+</button>
+<div id="toast" class="toast" role="status" aria-live="polite">Email copied to clipboard!</div>
 
   <script src="script.js"></script>
 <body>
@@ -142,13 +146,20 @@
    </div>
 
     <!-- Projects Section -->
-    <section id="projects" class="section">
+     <section id="projects" class="reveal">
       <h2>Projects</h2>
-      <div class="project-list">
+
+      <div class="filter-bar" role="group" aria-label="Filter projects by technology">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="java">Java</button>
+        <button type="button" class="filter-btn" data-filter="javascript">JavaScript</button>
+        <button type="button" class="filter-btn" data-filter="systems">C &amp; Systems</button>
+      </div>
+
+      <div class="grid">
 
         <!-- Project 1 Card -->
         <article class="card reveal" data-category="java">
-          data-category="java"
           <div class="card-header">
             <h3>Mini Search Engine</h3>
             <span class="status">Completed</span>
