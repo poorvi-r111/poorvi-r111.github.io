@@ -4,13 +4,44 @@ document.addEventListener("DOMContentLoaded", () => {
   const backdrops = document.querySelectorAll(".modal-backdrop");
   const closeButtons = document.querySelectorAll(".modal-close");
 
+  function resetSearchDemo() {
+    const outputEl = document.getElementById("demo-search-results");
+    if (outputEl) {
+      outputEl.innerHTML =
+        '<span style="color:#94a3b8;">Click "Search" or pick a sample query above to run TF-IDF ranking.</span>';
+    }
+  }
+
+  function resetPrivacyDemo() {
+    const cleanedEl = document.getElementById("demo-cleaned-url");
+    const countEl = document.getElementById("demo-stripped-count");
+    const pillsEl = document.getElementById("demo-stripped-pills");
+
+    if (cleanedEl) {
+      cleanedEl.textContent = 'Waiting for input — click "Sanitize URL" above.';
+    }
+    if (countEl) {
+      countEl.textContent = "0";
+    }
+    if (pillsEl) {
+      pillsEl.innerHTML =
+        '<span style="color:#64748b;font-size:0.8rem;">No URL sanitized yet.</span>';
+    }
+  }
+
   triggers.forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = document.getElementById(btn.dataset.modal);
-      if (target) {
-        target.classList.add("open");
-        target.setAttribute("aria-hidden", "false");
+      if (!target) return;
+
+      if (btn.dataset.modal === "search-modal") {
+        resetSearchDemo();
+      } else if (btn.dataset.modal === "privacy-modal") {
+        resetPrivacyDemo();
       }
+
+      target.classList.add("open");
+      target.setAttribute("aria-hidden", "false");
     });
   });
 
@@ -87,7 +118,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const queryTokens = tokenize(queryInput.value);
 
     if (queryTokens.length === 0) {
-      outputEl.innerHTML = '<span style="color:#94a3b8;">Enter at least one non-stopword search term.</span>';
+      outputEl.innerHTML =
+        '<span style="color:#94a3b8;">Enter at least one non-stopword search term.</span>';
       return;
     }
 
@@ -137,7 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
       runSearchDemo();
     });
   });
-  runSearchDemo();
+  resetSearchDemo();
 
   // --- Demo 2: CleanLink Privacy Guard Simulator ---
   const TRACKING_PARAMS = [
@@ -185,5 +217,5 @@ document.addEventListener("DOMContentLoaded", () => {
       runPrivacyDemo();
     });
   });
-  runPrivacyDemo();
+  resetPrivacyDemo();
 });
