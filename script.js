@@ -1,4 +1,78 @@
 document.addEventListener("DOMContentLoaded", () => {
+    // --- Project & Skill Category Filtering ---
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const projectCards = document.querySelectorAll(".card[data-category]");
+  const skillBadges = document.querySelectorAll("[data-skill]");
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const selected = btn.dataset.filter;
+
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      projectCards.forEach((card) => {
+        const categories = (card.dataset.category || "").split(/\s+/);
+        const match = selected === "all" || categories.includes(selected);
+        card.classList.toggle("is-hidden", !match);
+      });
+
+      skillBadges.forEach((badge) => {
+        const skillCat = badge.dataset.skill;
+        badge.classList.toggle("skill-highlight", selected !== "all" && skillCat === selected);
+      });
+    });
+  });
+
+  // --- One-Click Copy Email + Toast Notification ---
+  const copyEmailBtn = document.getElementById("copy-email-btn");
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove("show");
+    }, 2400);
+  }
+
+  copyEmailBtn?.addEventListener("click", async () => {
+    const email = copyEmailBtn.dataset.email;
+    if (!email) return;
+
+    try {
+      await navigator.clipboard.writeText(email);
+      const originalText = copyEmailBtn.textContent;
+      copyEmailBtn.textContent = "Copied!";
+      showToast(`Copied ${email} to clipboard`);
+      setTimeout(() => {
+        copyEmailBtn.textContent = originalText;
+      }, 2000);
+    } catch {
+      showToast(`Email: ${email}`);
+    }
+  });
+
+  // --- Scroll-Reveal Animations ---
+  const revealElements = document.querySelectorAll("section, .reveal");
+  revealElements.forEach((el) => el.classList.add("reveal"));
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+
+  revealElements.forEach((el) => observer.observe(el));
   // --- Modal Open / Close Controls ---
   const triggers = document.querySelectorAll(".demo-trigger");
   const backdrops = document.querySelectorAll(".modal-backdrop");
