@@ -3,20 +3,247 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Poorvi Reddy | Software Engineering Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <title>Poorvi Reddy | Software &amp; Systems Engineering</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='34' fill='%232dd4bf'%3EP%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='34' fill='%232dd4bf'%3EP%3C/text%3E%3C/svg%3E" />
 </head>
-<!-- Mini Search Engine Interactive Modal -->
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" class="scroll-progress"></div>
+
+  <!-- Sticky Glassmorphism Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="brand-dot"></span>
+        <span>poorvi.dev</span>
+      </a>
+      <div class="nav-links">
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Stack</a>
+        <button type="button" id="copy-email-btn" class="copy-email-btn" data-email="poorvireddy1101@gmail.com">
+          Copy Email
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Interactive Constellation Canvas & Ambient Glow -->
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+  <main id="top" class="container">
+    <!-- Hero Section -->
+    <header class="hero reveal">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>CSE Undergrad · Systems &amp; Software Engineering</span>
+      </div>
+      <h1 class="gradient-title">Poorvi Reddy</h1>
+      <p class="bio">
+        I'm a second-year Computer Science &amp; Engineering undergraduate focused on
+        <span class="highlight">systems programming</span>, <span class="highlight">computer networks</span>,
+        and building practical developer tools. Alongside coursework in Data Structures,
+        Digital System Design, and Data Analytics, I work with <em>Team CMM</em> (Formula Student)
+        and review open-source pull requests.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://github.com/poorvi-r111" target="_blank" rel="noopener" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span>GitHub Profile</span>
+        </a>
+        <a href="#projects" class="btn-secondary">Explore Projects ↓</a>
+        <a href="mailto:poorvireddy1101@gmail.com" class="btn-ghost">Direct Email</a>
+      </div>
+    </header>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section reveal">
+      <div class="section-heading">
+        <span class="section-tag">01 // EXPERIENCE</span>
+        <h2>Engineering &amp; Leadership</h2>
+      </div>
+
+      <div class="timeline">
+        <article class="card spotlight-card reveal">
+          <div class="card-header">
+            <div>
+              <h3>Open-Source Software Engineering Intern</h3>
+              <p class="org">Open-Source Mob Server Maintainers</p>
+            </div>
+            <span class="date-badge">June 2026</span>
+          </div>
+          <p class="card-desc">
+            Reviewed, tested, and evaluated external developer pull requests on GitHub, ensuring code quality,
+            clean version control workflows, and stability across active open-source mobile server repositories.
+          </p>
+          <div class="tags">
+            <span>Git &amp; GitHub</span>
+            <span>Code Review</span>
+            <span>Open Source</span>
+          </div>
+        </article>
+
+        <article class="card spotlight-card reveal">
+          <div class="card-header">
+            <div>
+              <h3>Team Member</h3>
+              <p class="org">Team CMM · Collegiate Formula Student</p>
+            </div>
+            <span class="date-badge">2026 – Present</span>
+          </div>
+          <p class="card-desc">
+            Part of the founding student engineering team registered for SUPRA SAEINDIA, driving early-stage
+            technical planning, operational roadmaps, and cross-subsystem documentation.
+          </p>
+          <div class="tags">
+            <span>Formula Student</span>
+            <span>SUPRA SAEINDIA</span>
+            <span>Systems Planning</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section reveal">
+      <div class="section-heading">
+        <span class="section-tag">02 // BUILDS</span>
+        <h2>Featured Projects</h2>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter projects by technology">
+        <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+        <button type="button" class="filter-btn" data-filter="java">Java</button>
+        <button type="button" class="filter-btn" data-filter="javascript">JavaScript</button>
+        <button type="button" class="filter-btn" data-filter="systems">C &amp; Systems</button>
+      </div>
+
+      <div class="grid">
+        <!-- Project 1 -->
+        <article class="card spotlight-card reveal" data-category="java">
+          <div class="card-header">
+            <div class="project-icon">⌕</div>
+            <span class="status status-done">Completed</span>
+          </div>
+          <h3>Mini Search Engine</h3>
+          <p class="card-desc">
+            An inverted-index search engine built from scratch in Java featuring stopword tokenization,
+            TF-IDF relevance ranking, and contextual snippet previews.
+          </p>
+          <div class="tags">
+            <span>Java</span>
+            <span>Data Structures</span>
+            <span>TF-IDF</span>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="demo-trigger" data-modal="search-modal">Live Demo ↗</button>
+            <a href="https://github.com/poorvi-r111/mini-search-engine" target="_blank" rel="noopener" class="repo-link">Source Code →</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card spotlight-card reveal" data-category="javascript">
+          <div class="card-header">
+            <div class="project-icon">🛡</div>
+            <span class="status status-done">Completed</span>
+          </div>
+          <h3>Browser Privacy Extension</h3>
+          <p class="card-desc">
+            A Manifest V3 Chrome extension that strips URL tracking parameters at the network layer
+            and reports blocked trackers in a dark-mode popup dashboard.
+          </p>
+          <div class="tags">
+            <span>JavaScript</span>
+            <span>Manifest V3</span>
+            <span>Chrome APIs</span>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="demo-trigger" data-modal="privacy-modal">Live Demo ↗</button>
+            <a href="https://github.com/poorvi-r111/browser-privacy-extension" target="_blank" rel="noopener" class="repo-link">Source Code →</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card spotlight-card reveal" data-category="systems">
+          <div class="card-header">
+            <div class="project-icon">⚡</div>
+            <span class="status status-planned">In Roadmap</span>
+          </div>
+          <h3>Website Reliability Monitor</h3>
+          <p class="card-desc">
+            An automated uptime and latency checker that logs HTTP response metrics, tracks P95 latency spikes,
+            and alerts on endpoint degradation.
+          </p>
+          <div class="mini-telemetry" aria-hidden="true">
+            <span class="telemetry-dot"></span>
+            <span>GET /health · 200 OK · 24ms</span>
+          </div>
+          <div class="tags">
+            <span>Python</span>
+            <span>Networking</span>
+            <span>HTTP</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Technical Stack Section -->
+    <section id="skills" class="section reveal">
+      <div class="section-heading">
+        <span class="section-tag">03 // TOOLKIT</span>
+        <h2>Languages &amp; Systems Stack</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="card spotlight-card skill-card reveal">
+          <h4>Core Languages</h4>
+          <div class="tags">
+            <span data-skill="systems">C</span>
+            <span data-skill="java">Java</span>
+            <span data-skill="systems">Python</span>
+            <span data-skill="javascript">JavaScript</span>
+            <span data-skill="systems">Verilog</span>
+          </div>
+        </div>
+
+        <div class="card spotlight-card skill-card reveal">
+          <h4>CS &amp; Engineering</h4>
+          <div class="tags">
+            <span data-skill="java">Data Structures</span>
+            <span data-skill="systems">Computer Networks</span>
+            <span data-skill="systems">Digital System Design</span>
+            <span data-skill="systems">Data Analytics</span>
+          </div>
+        </div>
+
+        <div class="card spotlight-card skill-card reveal">
+          <h4>Developer Workflow</h4>
+          <div class="tags">
+            <span>Git &amp; GitHub</span>
+            <span data-skill="javascript">Chrome Extensions (MV3)</span>
+            <span>Linux / macOS CLI</span>
+            <span>NumPy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Designed &amp; engineered by Poorvi Reddy · Hosted on GitHub Pages</p>
+    </footer>
+  </main>
+
+  <!-- Mini Search Engine Interactive Modal -->
   <div id="search-modal" class="modal-backdrop" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-labelledby="search-modal-title">
       <div class="modal-header">
         <div>
           <h3 id="search-modal-title">Mini Search Engine — Live TF-IDF Demo</h3>
-          <p class="modal-sub">Runs the exact Java inverted-index &amp; TF-IDF scoring pipeline across 6 sample docs.</p>
+          <p class="modal-sub">Runs the Java inverted-index &amp; TF-IDF scoring pipeline across 6 sample docs.</p>
         </div>
         <button class="modal-close" aria-label="Close modal">&times;</button>
       </div>
@@ -72,145 +299,10 @@
       </div>
     </div>
   </div>
-  
-<div id="toast" class="toast" role="status" aria-live="polite">Email copied to clipboard!</div>
+
+  <!-- Bottom-Right Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Email copied to clipboard!</div>
 
   <script src="script.js"></script>
-<body>
-  <main class="container">
-    <!-- Header & About Me -->
-    <header class="hero">
-      <p class="eyebrow">CSE Undergrad · Systems &amp; Software Engineering</p>
-      <h1>Poorvi Reddy</h1>
-      <p class="bio">
-        I'm a second-year Computer Science &amp; Engineering undergraduate focused on systems programming, 
-        computer networks, and building practical developer tools. Alongside coursework in Data Structures, 
-        Digital System Design, and Data Analytics, I work with <strong>Team CMM</strong> (Formula Student) 
-        and contribute to open-source repositories.
-      </p>
-      <nav class="links">
-        <a href="https://github.com/poorvi-r111" target="_blank" rel="noopener">GitHub</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="mailto: poorvireddy1101@gmail.com">Email</a>
-        <button type="button" id="copy-email-btn" class="copy-email-btn" data-email="poorvireddy1101@gmail.com">
-          Copy Email
-        </button>
-      </nav>
-    </header>
-
-    <!-- Experience Section -->
-    <section id="experience" class="section">
-      <h2>Experience</h2>
-      <div class="project-list">
-
-        <article class="card">
-          <div class="card-header">
-            <h3>Open-Source Software Engineering Intern</h3>
-            <span class="date">June 2026</span>
-          </div>
-          <p class="org">Open-Source Mob Server Maintainers</p>
-          <p>
-            Reviewed, tested, and evaluated external developer pull requests on GitHub, ensuring code quality, 
-            clean version control workflows, and stability across active open-source repositories.
-          </p>
-          <div class="tags">
-            <span>Git &amp; GitHub</span>
-            <span>Code Review</span>
-            <span>Open Source</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <h3>Team Member</h3>
-            <span class="date">2026 – Present</span>
-          </div>
-          <p class="org">Team CMM · Collegiate Formula Student</p>
-          <p>
-            Part of the founding student team registered for SUPRA SAEINDIA, supporting early-stage 
-            planning, documentation, and onboarding across subsystems.
-          </p>
-          <div class="tags">
-            <span>Formula Student</span>
-            <span>SUPRA SAEINDIA</span>
-          </div>
-        </article>
-
-      </div>
-    </section>
-    
-
-    <!-- Projects Section -->
-    <section id="projects" class="reveal">
-      <h2>Projects</h2>
-
-      <div class="filter-bar" role="group" aria-label="Filter projects by technology">
-        <button type="button" class="filter-btn active" data-filter="all">All</button>
-        <button type="button" class="filter-btn" data-filter="java">Java</button>
-        <button type="button" class="filter-btn" data-filter="javascript">JavaScript</button>
-        <button type="button" class="filter-btn" data-filter="systems">C &amp; Systems</button>
-      </div>
-      <div class="grid">
-
-        <!-- Project 1 Card -->
-        <article class="card reveal" data-category="java">
-          <div class="card-header">
-            <h3>Mini Search Engine</h3>
-            <span class="status">Completed</span>
-          </div>
-          <p>
-            An inverted-index search engine in Java featuring stopword tokenization, TF-IDF relevance ranking, and contextual snippet previews.
-          </p>
-          <div class="tags">
-            <span>Java</span>
-            <span>Data Structures</span>
-            <span>TF-IDF</span>
-            <button class="demo-trigger" data-modal="search-modal">Live Demo ↗</button>
-            <a href="https://github.com/poorvi-r111/mini-search-engine" target="_blank" rel="noopener" class="repo-link">GitHub →</a>
-          </div>
-        </article>
-
-        <!-- Project 2 Card -->
-        <article class="card reveal" data-category="javascript">
-          <div class="card-header">
-            <h3>Browser Privacy Extension</h3>
-            <span class="status">Completed</span>
-          </div>
-          <p>
-            A Manifest V3 Chrome extension that strips URL tracking parameters at the network layer and reports blocked trackers in a popup dashboard.
-          </p>
-          <div class="tags">
-            <span>JavaScript</span>
-            <span>Manifest V3</span>
-            <span>Chrome APIs</span>
-            <button class="demo-trigger" data-modal="privacy-modal">Live Demo ↗</button>
-            <a href="https://github.com/poorvi-r111/browser-privacy-extension" target="_blank" rel="noopener" class="repo-link">GitHub →</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <h3>Website Reliability Monitor</h3>
-            <span class="status">Planned</span>
-          </div>
-          <p>
-            An automated uptime and latency checker that logs HTTP response metrics and alerts on endpoint degradation.
-          </p>
-          <div class="tags">
-            <span>Networking</span>
-            <span>HTTP</span>
-            <span>Monitoring</span>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <p>Built by Poorvi Reddy · Hosted on GitHub Pages</p>
-    </footer>
-  </main>
 </body>
 </html>

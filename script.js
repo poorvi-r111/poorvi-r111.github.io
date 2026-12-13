@@ -1,5 +1,128 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // --- Project & Skill Category Filtering ---
+  // --- 1. Interactive Constellation Network Canvas ---
+  const canvas = document.getElementById("hero-canvas");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+    const mouse = { x: null, y: null };
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    const nodeCount = Math.min(48, Math.floor((width * height) / 26000));
+    const nodes = Array.from({ length: nodeCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 1.6 + 0.8
+    }));
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+
+        if (n.x < 0 || n.x > width) n.vx *= -1;
+        if (n.y < 0 || n.y > height) n.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(45, 212, 191, 0.35)";
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dist = Math.hypot(n.x - m.x, n.y - m.y);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.strokeStyle = `rgba(45, 212, 191, ${(1 - dist / 130) * 0.14})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+
+        if (mouse.x !== null) {
+          const mouseDist = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+          if (mouseDist < 160) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - mouseDist / 160) * 0.25})`;
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    animateCanvas();
+  }
+
+  // --- 2. Cursor Spotlight Effect on Cards ---
+  document.querySelectorAll(".spotlight-card").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+    });
+  });
+
+  // --- 3. Scroll Progress & Active Navbar Highlight ---
+  const progressBar = document.getElementById("scroll-progress");
+  const navLinks = document.querySelectorAll(".nav-link");
+  const sections = document.querySelectorAll("section[id]");
+
+  window.addEventListener("scroll", () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && docHeight > 0) {
+      progressBar.style.width = `${(scrollTop / docHeight) * 100}%`;
+    }
+
+    let currentId = "";
+    sections.forEach((sec) => {
+      if (scrollTop >= sec.offsetTop - 160) {
+        currentId = sec.id;
+      }
+    });
+
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+    });
+  });
+
+  // --- 4. Scroll-Reveal Animations ---
+  const revealElements = document.querySelectorAll(".reveal");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+  revealElements.forEach((el) => observer.observe(el));
+
+  // --- 5. Project & Skill Category Filtering ---
   const filterBtns = document.querySelectorAll(".filter-btn");
   const projectCards = document.querySelectorAll(".card[data-category]");
   const skillBadges = document.querySelectorAll("[data-skill]");
@@ -13,18 +136,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
       projectCards.forEach((card) => {
         const categories = (card.dataset.category || "").split(/\s+/);
-        const match = selected === "all" || categories.includes(selected);
-        card.classList.toggle("is-hidden", !match);
+        card.classList.toggle("is-hidden", selected !== "all" && !categories.includes(selected));
       });
 
       skillBadges.forEach((badge) => {
-        const skillCat = badge.dataset.skill;
-        badge.classList.toggle("skill-highlight", selected !== "all" && skillCat === selected);
+        badge.classList.toggle("skill-highlight", selected !== "all" && badge.dataset.skill === selected);
       });
     });
   });
 
-  // --- One-Click Copy Email + Toast Notification ---
+  // --- 6. One-Click Copy Email + Toast Notification ---
   const copyEmailBtn = document.getElementById("copy-email-btn");
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
@@ -56,24 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // --- Scroll-Reveal Animations ---
-  const revealElements = document.querySelectorAll("section, .reveal");
-  revealElements.forEach((el) => el.classList.add("reveal"));
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1 }
-  );
-
-  revealElements.forEach((el) => observer.observe(el));
-  // --- Modal Open / Close Controls ---
+  // --- 7. Modal Controls & Click-Triggered Project Demos ---
   const triggers = document.querySelectorAll(".demo-trigger");
   const backdrops = document.querySelectorAll(".modal-backdrop");
   const closeButtons = document.querySelectorAll(".modal-close");
@@ -94,9 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (cleanedEl) {
       cleanedEl.textContent = 'Waiting for input — click "Sanitize URL" above.';
     }
-    if (countEl) {
-      countEl.textContent = "0";
-    }
+    if (countEl) countEl.textContent = "0";
     if (pillsEl) {
       pillsEl.innerHTML =
         '<span style="color:#64748b;font-size:0.8rem;">No URL sanitized yet.</span>';
@@ -108,11 +210,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const target = document.getElementById(btn.dataset.modal);
       if (!target) return;
 
-      if (btn.dataset.modal === "search-modal") {
-        resetSearchDemo();
-      } else if (btn.dataset.modal === "privacy-modal") {
-        resetPrivacyDemo();
-      }
+      if (btn.dataset.modal === "search-modal") resetSearchDemo();
+      if (btn.dataset.modal === "privacy-modal") resetPrivacyDemo();
 
       target.classList.add("open");
       target.setAttribute("aria-hidden", "false");
@@ -136,7 +235,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape") closeAllModals();
   });
 
-  // --- Demo 1: Mini Search Engine (TF-IDF + Snippet Extraction) ---
+  // Demo 1: Mini Search Engine (TF-IDF + Snippet Extraction)
   const CORPUS = {
     "doc1.txt": "Search engines use an inverted index to map words to documents quickly.",
     "doc2.txt": "Java hash maps provide fast lookup times for indexing and caching data.",
@@ -164,7 +263,6 @@ document.addEventListener("DOMContentLoaded", () => {
       .filter((w) => w && !STOPWORDS.has(w));
   }
 
-  // Build inverted index on page load
   const invertedIndex = {};
   const totalDocs = Object.keys(CORPUS).length;
 
@@ -245,7 +343,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   resetSearchDemo();
 
-  // --- Demo 2: CleanLink Privacy Guard Simulator ---
+  // Demo 2: CleanLink Privacy Guard Simulator
   const TRACKING_PARAMS = [
     "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
     "fbclid", "gclid", "msclkid", "mc_eid", "igshid", "ref", "ref_src"
