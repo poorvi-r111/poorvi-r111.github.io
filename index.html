@@ -290,21 +290,20 @@
             <div>
               <div class="project-top">
                 <span class="project-num">PROJECT / 03</span>
-                <span class="badge-muted">In Roadmap</span>
+                <span class="badge-live">Completed</span>
               </div>
               <h3>Website Reliability Monitor</h3>
               <p class="card-body">
-                Automated uptime and latency monitor that logs HTTP response metrics, tracks latency spikes,
-                and flags endpoint degradation.
+                Python CLI uptime and latency monitor that samples HTTP/HTTPS endpoints, computes P95 tail latency,
+                verifies TLS certificate expiry, and generates SLA incident reports.
               </p>
               <div class="tag-row" style="margin-top: 0.9rem;">
                 <span>Python</span>
                 <span>Networking</span>
-                <span>HTTP</span>
+                <span>TLS / HTTP</span>
               </div>
             </div>
 
-            <!-- Live Latency Sparkline Graphic -->
             <div class="sparkline-box" aria-hidden="true">
               <div class="sparkline-header">
                 <span class="telemetry-pulse"></span>
@@ -315,6 +314,11 @@
                 <circle cx="256" cy="28" r="3.5" fill="#a78bfa" />
               </svg>
             </div>
+          </div>
+
+          <div class="project-actions">
+            <button type="button" class="demo-trigger" data-modal="monitor-modal">Run Interactive Demo</button>
+            <a href="https://github.com/poorvi-r111/website-reliability-monitor" target="_blank" rel="noopener" class="repo-link">GitHub ↗</a>
           </div>
         </article>
       </div>
@@ -427,6 +431,32 @@
           <div id="demo-stripped-pills" class="pill-row"></div>
         </div>
       </div>
+    </div>
+  </div>
+  <!-- Website Reliability Monitor Interactive Modal -->
+  <div id="monitor-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-labelledby="monitor-modal-title">
+      <div class="modal-header">
+        <div>
+          <h3 id="monitor-modal-title">Website Reliability Monitor — Probe Simulator</h3>
+          <p class="modal-sub">Simulates 3-sample HTTP latency checks, P95 thresholds, and TLS expiry inspection.</p>
+        </div>
+        <button class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="demo-presets">
+        <span>Endpoints:</span>
+        <button type="button" class="monitor-preset-chip" data-endpoint="https://poorvi-r111.github.io/">Portfolio (Healthy)</button>
+        <button type="button" class="monitor-preset-chip" data-endpoint="https://api.github.com">GitHub API (Healthy)</button>
+        <button type="button" class="monitor-preset-chip" data-endpoint="https://slow-service.internal/checkout">Checkout API (Degraded)</button>
+      </div>
+
+      <div class="demo-input-row">
+        <input type="text" id="demo-monitor-input" value="https://poorvi-r111.github.io/" />
+        <button type="button" id="demo-monitor-btn" class="demo-action-btn">Run Probe</button>
+      </div>
+
+      <div id="demo-monitor-results" class="terminal-output"></div>
     </div>
   </div>
 

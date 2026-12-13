@@ -151,8 +151,56 @@ document.addEventListener("DOMContentLoaded", () => {
         '<span style="color:#7e7599;font-size:0.8rem;">No URL sanitized yet.</span>';
     }
   }
+  // Demo 3: Website Reliability Monitor Simulator
+  function resetMonitorDemo() {
+    const out = document.getElementById("demo-monitor-results");
+    if (out) {
+      out.innerHTML =
+        '<span style="color:#a1a1aa;">Click "Run Probe" or pick an endpoint preset above to simulate health checks.</span>';
+    }
+  }
+
+  function runMonitorDemo() {
+    const input = document.getElementById("demo-monitor-input");
+    const out = document.getElementById("demo-monitor-results");
+    const target = (input?.value || "").trim();
+
+    if (!target.startsWith("http://") && !target.startsWith("https://")) {
+      out.innerHTML = '<span style="color:#fca5a5;">Invalid URL — include http:// or https://</span>';
+      return;
+    }
+
+    const isSlow = target.includes("slow") || target.includes("degraded");
+    const samples = isSlow ? [412.4, 945.8, 1120.3] : [38.2, 44.6, 51.9];
+    const avg = (samples.reduce((a, b) => a + b, 0) / samples.length).toFixed(2);
+    const p95 = Math.max(...samples).toFixed(2);
+    const state = isSlow ? "DEGRADED" : "HEALTHY";
+    const sslDays = target.startsWith("https://") ? (isSlow ? 14 : 84) : null;
+
+    out.innerHTML = `
+      <div class="result-item">
+        <div class="result-title">[${state}] ${target}</div>
+        <div class="result-snippet">HTTP 200 OK · Samples: ${samples.map((s) => s + "ms").join(", ")}</div>
+        <div class="result-snippet">Avg: ${avg}ms · P95: ${p95}ms (Threshold: 800ms) · TLS Expiry: ${sslDays !== null ? sslDays + " days" : "N/A"}</div>
+      </div>
+    `;
+  }
+
+  document.getElementById("demo-monitor-btn")?.addEventListener("click", runMonitorDemo);
+  document.getElementById("demo-monitor-input")?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") runMonitorDemo();
+  });
+  document.querySelectorAll(".monitor-preset-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      document.getElementById("demo-monitor-input").value = chip.dataset.endpoint;
+      runMonitorDemo();
+    });
+  });
+  resetMonitorDemo();
 
   triggers.forEach((btn) => {
+    // Add inside triggers.forEach(...) in script.js:
+  if (btn.dataset.modal === "monitor-modal") resetMonitorDemo();
     btn.addEventListener("click", () => {
       const target = document.getElementById(btn.dataset.modal);
       if (!target) return;
